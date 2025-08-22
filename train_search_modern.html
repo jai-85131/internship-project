@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Indian Railways Passenger Reservation Enquiry - Modern UI</title>
+<style>
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: #f9fafb;
+    color: #0e0d0dff;
+  }
+  a {
+    color: #ff0e0eff;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  header {
+    background-color: #b22222;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+  header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  header .logo img {
+    height: 40px;
+  }
+  nav {
+    background-color: #8b0000;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 10px 0;
+  }
+  nav a {
+    color: white;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+  }
+  nav a:hover {
+    background-color: #a52a2a;
+  }
+  .container {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    gap: 20px;
+  }
+  aside {
+    width: 250px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+    padding: 20px;
+  }
+  aside h3 {
+    margin-top: 0;
+    border-bottom: 2px solid #b22222;
+    padding-bottom: 8px;
+    color: #b22222;
+  }
+  aside ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+  }
+  aside ul li {
+    margin-bottom: 10px;
+  }
+  aside ul li a {
+    color: #444;
+    font-weight: 500;
+  }
+  aside ul li a:hover {
+    color: #b22222;
+  }
+  main {
+    flex-grow: 1;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+    padding: 20px;
+  }
+  .banner {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .banner img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+  }
+  .banner-text {
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+  }
+  .banner-subtext {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    right: 20px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    border-radius: 0 0 8px 8px;
+  }
+  .content-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .content-links a {
+    background: #b22222;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: 600;
+    flex: 1 1 45%;
+    text-align: center;
+    transition: background-color 0.3s ease;
+  }
+  .content-links a:hover {
+    background-color: #8b0000;
+  }
+  footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+    margin: 40px 0 20px 0;
+  }
+  @media (max-width: 900px) {
+    .container {
+      flex-direction: column;
+    }
+    aside {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .content-links a {
+      flex: 1 1 100%;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Indian_Railways_Logo.svg/120px-Indian_Railways_Logo.svg.png" alt="Indian Railways Logo" />
+    INDIAN RAILWAYS PASSENGER RESERVATION ENQUIRY
+  </div>
+</header>
+<nav>
+  <a href="#">PNR Status</a>
+  <a href="#">Reserved Train Between Imp Stations</a>
+  <a href="#">Seat Availability</a>
+  <a href="#">Fare Enquiry</a>
+  <a href="#">Internet Reservation</a>
+</nav>
+<div class="container">
+  <aside>
+    <h3>Services</h3>
+    <ul>
+      <li><a href="#">Availability at Major Stations</a></li>
+      <li><a href="#">Reserved Train Schedule</a></li>
+      <li><a href="#">National Train Enquiry System</a></li>
+      <li><a href="#">SMS Service</a></li>
+      <li><a href="#">Current Booking Availability</a></li>
+      <li><a href="#">Train Berth Availability</a></li>
+    </ul>
+    <h3>Information</h3>
+    <ul>
+      <li><a href="#">Train Type Information</a></li>
+      <li><a href="#">View Codes</a></li>
+      <li><a href="#">Trains at a Glance</a></li>
+      <li><a href="#">Rules</a></li>
+      <li><a href="#">International Tourists</a></li>
+      <li><a href="#">Tatkal Scheme</a></li>
+      <li><a href="#">Other Railway Websites</a></li>
+    </ul>
+  </aside>
+  <main>
+    <div class="banner">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Indian_Railways_Train_Station.jpg" alt="Train Station" />
+      <div class="banner-text">Welcome to Indian Railways...</div>
+      <div class="banner-subtext">Experience Our Service... India has some of the most spectacular and unforgettable rail journeys in the world. Here you experience a simple way to find out everything you need to know in one easy place

@@ -1,0 +1,317 @@
+f <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Train Search</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    /* Reset some default styles */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+      margin: 0;
+      padding: 30px 20px;
+      color: #1f2937;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    header {
+      background-color: #e2e8f0;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      font-weight: 700;
+      font-size: 15px;
+      user-select: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+    }
+    header .logo {
+      background-color: #cbd5e1;
+      padding: 8px 18px;
+      border-radius: 12px;
+      color: #334155;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.6);
+      letter-spacing: 1.2px;
+      user-select: none;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    header nav {
+      display: flex;
+      gap: 36px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      color: #475569;
+      user-select: none;
+    }
+    header nav div:hover {
+      color: #1e40af;
+      text-decoration: underline;
+      transition: color 0.3s ease;
+    }
+    main {
+      max-width: 700px;
+      margin: 0 auto;
+      background-color: #fff;
+      border-radius: 16px;
+      padding: 40px 40px 50px 40px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+      text-align: center;
+      color: #1e293b;
+      letter-spacing: 0.02em;
+    }
+    form.search-form {
+      background-color: #f9fafb;
+      border-radius: 16px;
+      padding: 30px 35px;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      grid-template-rows: auto auto;
+      gap: 20px 25px;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: box-shadow 0.3s ease;
+    }
+    form.search-form:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+    form.search-form label {
+      font-size: 15px;
+      color: #475569;
+      user-select: none;
+      font-weight: 600;
+    }
+    form.search-form input {
+      background-color: #e2e8f0;
+      border: none;
+      border-radius: 12px;
+      height: 42px;
+      padding: 0 16px;
+      font-size: 15px;
+      color: #334155;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    form.search-form input:focus {
+      outline: none;
+      background-color: #fff;
+      box-shadow: 0 0 0 3px #3b82f6;
+    }
+    form.search-form button.search-btn {
+      grid-row: 1 / span 2;
+      background-color: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 18px;
+      cursor: pointer;
+      height: 84px;
+      user-select: none;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.4);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    form.search-form button.search-btn:hover {
+      background-color: #2563eb;
+      box-shadow: 0 6px 18px rgba(37,99,235,0.6);
+    }
+    .pnr-status-container {
+      margin: 40px 0;
+      background-color: #f9fafb;
+      border-radius: 16px;
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: box-shadow 0.3s ease;
+    }
+    .pnr-status-container:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+    .pnr-status-container button {
+      background-color: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 14px 40px;
+      font-weight: 700;
+      font-size: 18px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.4);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pnr-status-container button:hover {
+      background-color: #2563eb;
+      box-shadow: 0 6px 18px rgba(37,99,235,0.6);
+    }
+    .popular-searches {
+      background-color: #f9fafb;
+      border-radius: 16px;
+      padding: 30px 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      margin-bottom: 40px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: box-shadow 0.3s ease;
+    }
+    .popular-searches:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+    .popular-searches h2 {
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 20px;
+      user-select: none;
+      color: #334155;
+    }
+    .popular-searches .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .popular-searches button {
+      background-color: #cbd5e1;
+      border: none;
+      border-radius: 20px;
+      padding: 14px 24px;
+      font-size: 15px;
+      cursor: pointer;
+      user-select: none;
+      min-width: 130px;
+      text-align: center;
+      color: #475569;
+      font-weight: 600;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.7);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .popular-searches button:hover {
+      background-color: #94a3b8;
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.9);
+      color: #1e293b;
+    }
+    .notices {
+      background-color: #f9fafb;
+      border-radius: 16px;
+      padding: 30px 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      max-width: 700px;
+      margin: 0 auto 50px auto;
+      transition: box-shadow 0.3s ease;
+    }
+    .notices:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+    .notices h2 {
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 20px;
+      user-select: none;
+      color: #334155;
+    }
+    .notice-content {
+      background-color: #e2e8f0;
+      border-radius: 12px;
+      height: 90px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 20px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .notice-line {
+      background-color: #cbd5e1;
+      height: 14px;
+      border-radius: 8px;
+      width: 90%;
+      margin: 0 auto;
+    }
+    .notice-line.short {
+      width: 65%;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">LOGO</div>
+    <nav>
+      <div>Home</div>
+      <div>Train Search</div>
+      <div>PNR Status</div>
+      <div>Live Status</div>
+    </nav>
+  </header>
+  <main>
+    <h1>Train Search</h1>
+    <form class="search-form" action="#" method="GET" autocomplete="off">
+      <label for="from">From</label>
+      <input type="text" id="from" name="from" placeholder="" />
+      <label for="to">To</label>
+      <input type="text" id="to" name="to" placeholder="" />
+      <button type="submit" class="search-btn">Search</button>
+      <label for="date">Date</label>
+      <input type="date" id="date" name="date" />
+      <label for="class">Class</label>
+      <input type="text" id="class" name="class" placeholder="" />
+      <label for="train-number">Train Number</label>
+      <input type="text" id="train-number" name="train-number" placeholder="" />
+      <label for="quota">Quota</label>
+      <input type="text" id="quota" name="quota" placeholder="" />
+      <label for="boarding-station">Boarding Station</label>
+      <input type="text" id="boarding-station" name="boarding-station" placeholder="" />
+    </form>
+    <div class="pnr-status-container">
+      <button type="button">PNR Status</button>
+    </div>
+    <section class="popular-searches">
+      <h2>Popular Searches</h2>
+      <div class="buttons">
+        <button type="button">Seat Availability</button>
+        <button type="button">Live Train Status</button>
+        <button type="button">Train Schedules</button>
+        <button type="button">Cancelled Trains</button>
+        <button type="button">Train Number Info</button>
+        <button type="button">Coach Position</button>
+        <button type="button">Fare Enquiry</button>
+        <button type="button">Train Route</button>
+      </div>
+    </section>
+    <section class="notices">
+      <h2>Notices</h2>
+      <div class="notice-content">
+        <div class="notice-line"></div>
+        <div class="notice-line"></div>
+        <div class="notice-line short"></div>
+      </div>
+    </section>
+    <section class="train-info">
+      <h2>Train Information</h2>
+      <div class="train-info-content">
+        <p>Get detailed information about trains including timings, routes, and coach positions.</p>
+        <p>Check fare details, seat availability, and booking tips to plan your journey better.</p>
+        <p>Stay updated with the latest train schedules and live status updates.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
